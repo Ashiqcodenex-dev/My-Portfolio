@@ -1,0 +1,103 @@
+MOHAMMED ASHIQ K WEB DEVELOPER
+ashiqkakkat01@gmail.com
+Malappuram, India
+LinkedIn
++91 8089478789
+Portfolio
+GitHub
+PROFESSIONAL SUMMARY
+Passionate MERN Stack & Web Developer with hands-on experience building secure, scalable, and user-focused
+applications. Skilled in JavaScript, React, Node.js, and MongoDB with strong knowledge of RESTful APIs and
+cloud platforms (AWS, Azure, GCP). Also experienced in WordPress and Shopify development, enabling
+businesses with modern e-commerce solutions. Adept at working in Agile teams and delivering clean, efficient
+code. Seeking opportunities to contribute to innovative digital solutions.
+TECHNICAL SKILLS
+Languages
+HTML, CSS, JavaScript
+Database
+MongoDB
+CMS
+WordPress (Theme/Plugin Customization,
+WooCommerce), Shopify (Theme Customization,
+Liquid, App Integration)
+Frameworks & Libraries
+React, Node.js, Express.js, Bootstrap
+Tools
+Git, VS Code, Postman
+WORK EXPERIENCE
+06/2025 – Present
+Kochi, Kerala
+Web Developer
+Addax Digital
+•Designed and built many custom websites using WordPress and Shopify, focusing on
+clean design, fast performance, and mobile responsiveness.
+•Created and customized themes using HTML, CSS, JavaScript, and Liquid to align
+with each client’s brand and business goals.
+•Developed numerous eCommerce sites for small businesses and dropshipping stores,
+including automated product sourcing and order fulfillment.
+•Integrated third-party tools, plugins, and payment gateways to enhance site
+functionality and improve user experience.
+•Optimized websites for SEO, loading speed, and accessibility, boosting client visibility
+and engagement.
+08/2024 – 01/2025
+Calicut, Kerala
+MERN Stack Developer Intern
+Techolas Technologies Pvt Ltd
+•Built several full-stack web applications using the MERN stack (MongoDB, Express.js,
+React, Node.js), designed to handle real-world business needs and high-traffic
+environments.
+•Developed rich front-end interfaces with React and Redux, ensuring seamless user
+experiences and responsive design across devices.
+•Created a custom UI component library from scratch, which reduced development
+time on new projects by 15% and improved code consistency and reusability across
+the team.
+•Optimized back-end performance through advanced MongoDB query optimization
+and implemented caching strategies to support large user loads without slowdowns.
+PROJECTS
+12/2024 – 12/2024 E-Barber Website
+(HTML, CSS AND JAVASCRIPT)
+•Developed a web-based appointment booking platform for foreign tourists seeking
+barbershop services in a specific region. Utilized HTML, CSS, and JavaScript for
+front-end development.
+04/2025 – 05/2025 Weather_App
+(React, Node.js, MongoDB)
+•Built a weather app with React (frontend) and Node.js/Express (backend).
+•Integrated OpenWeatherMap API for real-time weather updates.
+•Used MongoDB to store and fetch historical weather data.
+•Added filters for location and date (up to 30 days).
+•Designed a responsive UI with Tailwind CSS.
+•Implemented error handling and input validation for reliable performance.
+06/2025 – 06/2025 Shaalah.com
+(Shopify E-Commerce Website)
+•Designed and customized Shopify store with responsive theme.
+•Managed product catalog, collections, and seamless checkout.
+•Integrated payment gateways and apps for enhanced functionality.
+06/2025 – 07/2025 Secretscrush.com
+(Shopify Online Store)
+•Customized Shopify theme to align with brand identity.
+•Implemented product filters, variants, and optimized navigation.
+•Improved SEO and performance for better customer reach.
+06/2025 – 07/2025 Sangriti.com
+(Shopify Fashion & Lifestyle Store)
+•Developed a fully functional Shopify store for apparel & lifestyle products.
+•Configured shipping, tax rules, and secure payments.
+•Integrated marketing tools and analytics for sales growth.
+07/2025 – 08/2025 Taxiskerala.com
+(WordPress Taxi Booking Website)
+•Developed a responsive taxi booking website using WordPress.
+•Customized theme and integrated booking & contact plugins.
+•Optimized website for SEO, speed, and user-friendly navigation.
+EDUCATION
+08/2024 – Present
+Calicut, Kerala
+MERN Stack Development
+Techolas Technologies Pvt Ltd
+04/2021 – 07/2024
+Malappuram, Kerala
+Bachelor of Science in Computer Science
+University Of Calicut
+LANGUAGES
+ENGLISH
+Highly Proficient
+MALAYALAM
+Native Sp

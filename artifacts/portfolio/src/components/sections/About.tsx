@@ -1,22 +1,68 @@
+import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import portrait from "@/assets/portrait.png";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function About() {
+  const counterRef = useRef<HTMLSpanElement>(null);
+  const projectsRef = useRef<HTMLSpanElement>(null);
+  const speedRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    if (!counterRef.current || !projectsRef.current || !speedRef.current) return;
+
+    ScrollTrigger.create({
+      trigger: "#about",
+      start: "top 70%",
+      onEnter: () => {
+        gsap.to(counterRef.current, {
+          innerHTML: 2,
+          duration: 2,
+          snap: { innerHTML: 1 },
+          ease: "power2.out"
+        });
+        
+        gsap.to(projectsRef.current, {
+          innerHTML: 6,
+          duration: 2,
+          snap: { innerHTML: 1 },
+          ease: "power2.out"
+        });
+
+        gsap.to(speedRef.current, {
+          innerHTML: 15,
+          duration: 2,
+          snap: { innerHTML: 1 },
+          ease: "power2.out"
+        });
+      }
+    });
+
+    return () => {
+      ScrollTrigger.getAll().forEach(t => t.kill());
+    };
+  }, []);
+
   return (
-    <section id="about" className="py-32 relative">
+    <section id="about" className="py-32 relative z-10 bg-background">
       <div className="container mx-auto px-6 md:px-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
-          className="mb-20 flex items-center gap-6"
+          className="mb-16 flex items-center gap-6"
         >
-          <h2 className="text-3xl md:text-4xl font-bold">02. About Me</h2>
-          <div className="h-px bg-border flex-1 max-w-md" />
+          <h2 className="text-3xl md:text-4xl font-bold flex items-center gap-3">
+            <span className="font-mono text-primary text-xl md:text-2xl font-normal mt-1">01.</span> 
+            About Me
+          </h2>
+          <div className="h-px bg-border flex-1 max-w-sm" />
         </motion.div>
 
-        <div className="flex flex-col lg:flex-row gap-16 items-center lg:items-start">
+        <div className="flex flex-col lg:flex-row gap-16 items-start">
           <motion.div 
             className="w-full lg:w-3/5 space-y-6 text-lg text-muted-foreground leading-relaxed"
             initial={{ opacity: 0, x: -20 }}
@@ -25,32 +71,57 @@ export default function About() {
             transition={{ duration: 0.8 }}
           >
             <p>
-              Hello! My name is Elias and I enjoy creating things that live on the internet. My interest in web development started back in 2014 when I decided to try editing custom Tumblr themes — turns out hacking together HTML & CSS taught me a lot about design and structure!
+              Hello! I'm Mohammed Ashiq K, a Web Developer based in Malappuram, India. I enjoy building dynamic, scalable web applications that solve real-world problems.
             </p>
             <p>
-              Fast-forward to today, and I've had the privilege of working at an advertising agency, a start-up, a huge corporation, and a student-led design studio. My main focus these days is building accessible, inclusive products and digital experiences at Upstatement for a variety of clients.
+              My journey in web development has led me to work with an array of modern technologies, from the MERN stack (MongoDB, Express.js, React, Node.js) to powerful CMS platforms like Shopify and WordPress. 
             </p>
             <p>
-              I also recently launched a course that covers everything you need to build a web app with the Spotify API using Node & React.
+              I recently graduated with a Bachelor of Science in Computer Science from the University of Calicut, and I'm currently honing my full-stack skills at Techolas Technologies while actively working as a Web Developer at Addax Digital.
             </p>
           </motion.div>
 
           <motion.div 
-            className="w-full lg:w-2/5 flex justify-center lg:justify-end"
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            className="w-full lg:w-2/5"
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <div className="relative group max-w-[300px] w-full">
-              <div className="absolute inset-0 bg-primary/20 translate-x-4 translate-y-4 rounded border-2 border-primary z-0 transition-transform duration-300 group-hover:translate-x-2 group-hover:translate-y-2" />
-              <div className="relative z-10 bg-card overflow-hidden rounded filter grayscale group-hover:grayscale-0 transition-all duration-500 border border-border">
-                <div className="absolute inset-0 bg-primary/20 group-hover:opacity-0 transition-opacity duration-500 mix-blend-multiply pointer-events-none" />
-                <img 
-                  src={portrait} 
-                  alt="Elias Thorne" 
-                  className="w-full h-auto object-cover"
-                />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="bg-card border border-border/50 p-6 rounded-lg flex flex-col justify-center items-center text-center">
+                <span className="text-4xl font-bold text-primary mb-2 flex">
+                  <span ref={counterRef}>0</span>+
+                </span>
+                <span className="text-sm font-mono text-muted-foreground uppercase tracking-wider">Years Exp.</span>
+              </div>
+              <div className="bg-card border border-border/50 p-6 rounded-lg flex flex-col justify-center items-center text-center">
+                <span className="text-4xl font-bold text-primary mb-2 flex">
+                  <span ref={projectsRef}>0</span>
+                </span>
+                <span className="text-sm font-mono text-muted-foreground uppercase tracking-wider">Projects</span>
+              </div>
+              <div className="bg-card border border-border/50 p-6 rounded-lg flex flex-col justify-center items-center text-center md:col-span-2">
+                <span className="text-4xl font-bold text-primary mb-2 flex">
+                  <span ref={speedRef}>0</span>%
+                </span>
+                <span className="text-sm font-mono text-muted-foreground uppercase tracking-wider">Faster Delivery with Custom UI</span>
+              </div>
+            </div>
+            
+            <div className="mt-8 border border-border/50 bg-card p-6 rounded-lg">
+              <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
+                <span className="text-primary font-mono">▸</span> Education
+              </h3>
+              <div className="space-y-4">
+                <div>
+                  <h4 className="text-foreground font-medium">MERN Stack Development</h4>
+                  <p className="text-sm text-muted-foreground font-mono">Techolas Technologies Pvt Ltd | Aug 2024–Present</p>
+                </div>
+                <div>
+                  <h4 className="text-foreground font-medium">BSc in Computer Science</h4>
+                  <p className="text-sm text-muted-foreground font-mono">University of Calicut | Apr 2021–Jul 2024</p>
+                </div>
               </div>
             </div>
           </motion.div>

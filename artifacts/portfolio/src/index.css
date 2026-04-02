@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
@@ -52,62 +52,56 @@
 }
 
 :root {
-  --button-outline: rgba(255,255,255, .10);
-  --badge-outline: rgba(255,255,255, .05);
-  --opaque-button-border-intensity: 9;
-  --elevate-1: rgba(255,255,255, .04);
-  --elevate-2: rgba(255,255,255, .09);
-
-  /* Dark mode by default for this portfolio */
-  --background: 230 25% 7%;
+  /* Dark mode by default - deep near-black background with violet/purple primary */
+  --background: 240 20% 5%; /* #0a0a0f roughly */
   --foreground: 210 40% 98%;
-  --border: 230 20% 15%;
+  --border: 240 20% 12%;
   
-  --card: 230 25% 10%;
+  --card: 240 20% 8%;
   --card-foreground: 210 40% 98%;
-  --card-border: 230 20% 15%;
+  --card-border: 240 20% 15%;
 
-  --popover: 230 25% 10%;
+  --popover: 240 20% 8%;
   --popover-foreground: 210 40% 98%;
-  --popover-border: 230 20% 15%;
+  --popover-border: 240 20% 15%;
 
-  --primary: 180 70% 50%;
-  --primary-foreground: 230 25% 7%;
+  --primary: 262 83% 58%; /* #7c3aed */
+  --primary-foreground: 210 40% 98%;
 
-  --secondary: 230 20% 15%;
+  --secondary: 240 20% 12%;
   --secondary-foreground: 210 40% 98%;
 
-  --muted: 230 20% 15%;
-  --muted-foreground: 215 20% 65%;
+  --muted: 240 20% 12%;
+  --muted-foreground: 240 5% 65%;
 
-  --accent: 280 60% 60%;
+  --accent: 250 80% 65%;
   --accent-foreground: 210 40% 98%;
 
-  --destructive: 0 62.8% 30.6%;
+  --destructive: 0 62.8% 40.6%;
   --destructive-foreground: 210 40% 98%;
 
-  --input: 230 20% 15%;
-  --ring: 180 70% 50%;
+  --input: 240 20% 15%;
+  --ring: 262 83% 58%;
   
-  --chart-1: 180 70% 50%;
-  --chart-2: 280 60% 60%;
+  --chart-1: 262 83% 58%;
+  --chart-2: 250 80% 65%;
   --chart-3: 340 50% 50%;
   --chart-4: 40 60% 50%;
   --chart-5: 200 60% 50%;
 
-  --sidebar: 230 25% 7%;
+  --sidebar: 240 20% 5%;
   --sidebar-foreground: 210 40% 98%;
-  --sidebar-border: 230 20% 15%;
-  --sidebar-primary: 180 70% 50%;
-  --sidebar-primary-foreground: 230 25% 7%;
-  --sidebar-accent: 230 20% 15%;
+  --sidebar-border: 240 20% 12%;
+  --sidebar-primary: 262 83% 58%;
+  --sidebar-primary-foreground: 210 40% 98%;
+  --sidebar-accent: 240 20% 12%;
   --sidebar-accent-foreground: 210 40% 98%;
-  --sidebar-ring: 180 70% 50%;
+  --sidebar-ring: 262 83% 58%;
 
-  --app-font-sans: 'Inter', sans-serif;
-  --app-font-display: 'Outfit', sans-serif;
+  --app-font-sans: 'Space Grotesk', sans-serif;
+  --app-font-display: 'Space Grotesk', sans-serif;
   --app-font-serif: Georgia, serif;
-  --app-font-mono: Menlo, monospace;
+  --app-font-mono: 'Space Mono', monospace;
   
   --radius: 0.75rem;
 
@@ -128,9 +122,25 @@
   }
   body {
     @apply font-sans antialiased bg-background text-foreground selection:bg-primary/30 selection:text-primary;
+    cursor: none; /* For custom cursor */
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--app-font-display);
     letter-spacing: -0.02em;
   }
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.5);
 }

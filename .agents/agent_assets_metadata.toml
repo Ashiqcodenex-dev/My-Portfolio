@@ -30,3 +30,39 @@ id = "-N038QumSx7By430OdXEM"
 uri = "file://artifacts/portfolio/src/assets/portrait.png"
 type = "image"
 title = "Professional dark mood portrait"
+
+[[generated]]
+id = "LWJadf41o1wto69_LhZlD"
+uri = "file://artifacts/portfolio/src/assets/project-ebarber.png"
+type = "image"
+title = "Barber booking website UI"
+
+[[generated]]
+id = "1n135CyttImFBAVHBPpfU"
+uri = "file://artifacts/portfolio/src/assets/project-weather.png"
+type = "image"
+title = "Weather app dashboard UI"
+
+[[generated]]
+id = "70UUdWVAIViiUEXw6xeMj"
+uri = "file://artifacts/portfolio/src/assets/project-shaalah.png"
+type = "image"
+title = "E-commerce store UI"
+
+[[generated]]
+id = "Qa6GU-Qs3-MImVEHSBX3V"
+uri = "file://artifacts/portfolio/src/assets/project-secretscrush.png"
+type = "image"
+title = "Online store UI"
+
+[[generated]]
+id = "AtEZccFevvXrOri6oI7mJ"
+uri = "file://artifacts/portfolio/src/assets/project-sangriti.png"
+type = "image"
+title = "Fashion store UI"
+
+[[generated]]
+id = "OzPqEA3nhUyXC9eWEM5Iv"
+uri = "file://artifacts/portfolio/src/assets/project-taxi.png"
+type = "image"
+title = "Taxi booking website UI"

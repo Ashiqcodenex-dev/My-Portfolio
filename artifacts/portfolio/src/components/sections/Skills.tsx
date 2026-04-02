@@ -1,48 +1,131 @@
+import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { SiReact, SiTypescript, SiTailwindcss, SiNodedotjs, SiFramer, SiNextdotjs, SiGraphql, SiPostgresql, SiFigma } from "react-icons/si";
+import gsap from "gsap";
+import { animate, stagger } from "animejs";
 
-const skills = [
-  { name: "React", icon: SiReact, category: "Frontend" },
-  { name: "TypeScript", icon: SiTypescript, category: "Language" },
-  { name: "Next.js", icon: SiNextdotjs, category: "Framework" },
-  { name: "Tailwind CSS", icon: SiTailwindcss, category: "Styling" },
-  { name: "Framer Motion", icon: SiFramer, category: "Animation" },
-  { name: "Node.js", icon: SiNodedotjs, category: "Backend" },
-  { name: "GraphQL", icon: SiGraphql, category: "API" },
-  { name: "PostgreSQL", icon: SiPostgresql, category: "Database" },
-  { name: "Figma", icon: SiFigma, category: "Design" },
+const skillCategories = [
+  {
+    name: "Languages",
+    skills: ["HTML", "CSS", "JavaScript"]
+  },
+  {
+    name: "Database",
+    skills: ["MongoDB"]
+  },
+  {
+    name: "Frameworks & Libraries",
+    skills: ["React", "Node.js", "Express.js", "Bootstrap"]
+  },
+  {
+    name: "CMS",
+    skills: ["WordPress", "Shopify", "Liquid", "WooCommerce"]
+  },
+  {
+    name: "Cloud & Tools",
+    skills: ["Git", "VS Code", "Postman", "AWS", "Azure", "GCP"]
+  }
 ];
 
 export default function Skills() {
+  const marqueeRef = useRef<HTMLDivElement>(null);
+  
+  useEffect(() => {
+    if (marqueeRef.current) {
+      gsap.to(marqueeRef.current, {
+        xPercent: -50,
+        ease: "none",
+        duration: 20,
+        repeat: -1,
+      });
+    }
+
+    // AnimeJS for category stagger
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animate('.skill-category-label', {
+            translateX: [-30, 0],
+            opacity: [0, 1],
+            delay: stagger(150),
+            duration: 800,
+            easing: 'easeOutExpo'
+          });
+          observer.disconnect();
+        }
+      });
+    }, { threshold: 0.1 });
+
+    const section = document.getElementById('skills');
+    if (section) observer.observe(section);
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section id="skills" className="py-20 relative">
-      <div className="container mx-auto px-6 md:px-12">
+    <section id="skills" className="py-24 relative overflow-hidden bg-background z-10">
+      <div className="container mx-auto px-6 md:px-12 mb-16">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
-          className="mb-16"
+          className="mb-12 flex items-center gap-6"
         >
-          <h3 className="text-2xl font-bold mb-8">Technical Arsenal</h3>
-          
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-            {skills.map((skill, index) => (
-              <motion.div
-                key={skill.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: index * 0.05 }}
-                className="group flex flex-col items-center justify-center p-6 bg-card border border-border/50 rounded-lg hover:border-primary/50 transition-colors duration-300"
-              >
-                <skill.icon className="text-4xl text-muted-foreground group-hover:text-primary transition-colors duration-300 mb-4" />
-                <span className="font-mono text-sm font-medium">{skill.name}</span>
-                <span className="text-xs text-muted-foreground mt-1">{skill.category}</span>
-              </motion.div>
-            ))}
-          </div>
+          <h2 className="text-3xl md:text-4xl font-bold flex items-center gap-3">
+            <span className="font-mono text-primary text-xl md:text-2xl font-normal mt-1">02.</span> 
+            Technical Skills
+          </h2>
+          <div className="h-px bg-border flex-1 max-w-sm" />
         </motion.div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+          {skillCategories.map((category, index) => (
+            <div key={category.name} className="space-y-4">
+              <h3 className="skill-category-label text-xl font-mono text-foreground font-medium flex items-center gap-2 opacity-0">
+                <span className="text-primary text-sm">/</span> {category.name}
+              </h3>
+              <div className="flex flex-wrap gap-3">
+                {category.skills.map((skill, i) => (
+                  <motion.div
+                    key={skill}
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.3, delay: i * 0.05 + index * 0.1 }}
+                    whileHover={{ y: -5, scale: 1.05 }}
+                    className="px-4 py-2 bg-card border border-border/50 text-muted-foreground rounded font-mono text-sm shadow-sm hover:border-primary hover:text-primary hover:shadow-[0_0_15px_rgba(124,58,237,0.3)] transition-all duration-300 cursor-default"
+                    data-interactive="true"
+                  >
+                    {skill}
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* GSAP Marquee */}
+      <div className="w-full overflow-hidden py-10 border-y border-border/30 bg-card/30 mt-16 flex whitespace-nowrap">
+        <div ref={marqueeRef} className="flex gap-8 items-center text-4xl md:text-6xl font-bold font-mono uppercase text-muted/30 tracking-widest min-w-max">
+          <span>HTML</span><span className="text-primary/30">✦</span>
+          <span>CSS</span><span className="text-primary/30">✦</span>
+          <span>JavaScript</span><span className="text-primary/30">✦</span>
+          <span>React</span><span className="text-primary/30">✦</span>
+          <span>Node.js</span><span className="text-primary/30">✦</span>
+          <span>MongoDB</span><span className="text-primary/30">✦</span>
+          <span>Shopify</span><span className="text-primary/30">✦</span>
+          <span>WordPress</span><span className="text-primary/30">✦</span>
+          {/* Duplicate for infinite loop */}
+          <span>HTML</span><span className="text-primary/30">✦</span>
+          <span>CSS</span><span className="text-primary/30">✦</span>
+          <span>JavaScript</span><span className="text-primary/30">✦</span>
+          <span>React</span><span className="text-primary/30">✦</span>
+          <span>Node.js</span><span className="text-primary/30">✦</span>
+          <span>MongoDB</span><span className="text-primary/30">✦</span>
+          <span>Shopify</span><span className="text-primary/30">✦</span>
+          <span>WordPress</span><span className="text-primary/30">✦</span>
+        </div>
       </div>
     </section>
   );
