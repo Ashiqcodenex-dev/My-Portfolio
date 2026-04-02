@@ -1,0 +1,32 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "mkYlOhik_7N_53CUm45MP"
+uri = "file://artifacts/portfolio/src/assets/hero-art.png"
+type = "image"
+title = "Abstract dark geometric art"
+
+[[generated]]
+id = "k0v3T9ZJtvbP0SyB3modE"
+uri = "file://artifacts/portfolio/src/assets/project-1.png"
+type = "image"
+title = "SaaS dashboard UI mockup"
+
+[[generated]]
+id = "-oaNjHvOHCY_cA23R0oJt"
+uri = "file://artifacts/portfolio/src/assets/project-2.png"
+type = "image"
+title = "Mobile app UI mockup"
+
+[[generated]]
+id = "s4n9JpkruU-1N_8LaU0TQ"
+uri = "file://artifacts/portfolio/src/assets/project-3.png"
+type = "image"
+title = "Devtools UI mockup"
+
+[[generated]]
+id = "-N038QumSx7By430OdXEM"
+uri = "file://artifacts/portfolio/src/assets/portrait.png"
+type = "image"
+title = "Professional dark mood portrait"
