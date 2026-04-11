@@ -71,13 +71,15 @@ export default function About() {
             transition={{ duration: 0.8 }}
           >
             <p>
-              Hello! I'm Mohammed Ashiq K, a Web Developer based in Malappuram, India. I enjoy building dynamic, scalable web applications that solve real-world problems.
+              Passionate MERN Stack & Web Developer with hands-on experience building secure, scalable, and user-focused applications. 
+              Skilled in JavaScript, React, Node.js, and MongoDB with strong knowledge of RESTful APIs and cloud platforms (AWS, Azure, GCP).
             </p>
             <p>
-              My journey in web development has led me to work with an array of modern technologies, from the MERN stack (MongoDB, Express.js, React, Node.js) to powerful CMS platforms like Shopify and WordPress. 
+              Also experienced in WordPress and Shopify development, enabling businesses to build modern e-commerce solutions. 
+              Adept at working in Agile teams and delivering clean, efficient code.
             </p>
             <p>
-              I recently graduated with a Bachelor of Science in Computer Science from the University of Calicut, and I'm currently honing my full-stack skills at Techolas Technologies while actively working as a Web Developer at Addax Digital.
+              Seeking opportunities to contribute to innovative digital solutions. I am currently honing my full-stack skills at Techolas Technologies while actively working as a Software Engineer at Codenex Solutions Pvt LLP.
             </p>
           </motion.div>
 
@@ -121,6 +123,21 @@ export default function About() {
                 <div>
                   <h4 className="text-foreground font-medium">BSc in Computer Science</h4>
                   <p className="text-sm text-muted-foreground font-mono">University of Calicut | Apr 2021–Jul 2024</p>
+                </div>
+              </div>
+            </div>
+            <div className="mt-8 border border-border/50 bg-card p-6 rounded-lg">
+              <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
+                <span className="text-primary font-mono">▸</span> Languages
+              </h3>
+              <div className="space-y-4">
+                <div className="flex justify-between items-center border-b border-border/50 pb-2">
+                  <span className="text-foreground font-medium">English</span>
+                  <span className="text-sm text-primary font-mono">Highly Proficient</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-foreground font-medium">Malayalam</span>
+                  <span className="text-sm text-primary font-mono">Native Speaker</span>
                 </div>
               </div>
             </div>

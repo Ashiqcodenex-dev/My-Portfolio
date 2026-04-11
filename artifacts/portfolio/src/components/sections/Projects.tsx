@@ -12,61 +12,45 @@ import projectShaalah from "@/assets/project-shaalah.png";
 import projectSecretscrush from "@/assets/project-secretscrush.png";
 import projectSangriti from "@/assets/project-sangriti.png";
 import projectTaxi from "@/assets/project-taxi.png";
+import projectMcp from "@/assets/project-mcp.png";
+import projectSpick from "@/assets/project-spick.png";
 
 const projects = [
   {
+    id: 0,
+    title: "Shopify MCP + DeepSeek AI Agent",
+    date: "Mar 2026",
+    description: "AI-powered embedded Shopify app enabling store management via natural language. Integrates a local LLM (DeepSeek via Ollama) with a custom Model Context Protocol (MCP) server to execute intelligent commands against the Shopify Admin API.",
+    image: projectMcp,
+    tech: [SiShopify, SiReact, SiNodedotjs, SiTailwindcss],
+    techNames: ["Shopify MCP", "DeepSeek-R1", "Remix", "Node.js"]
+  },
+  {
     id: 1,
-    title: "E-Barber Website",
-    date: "Dec 2024",
-    description: "Web-based appointment booking system designed specifically for foreign tourists seeking premium barbershop services.",
-    image: projectEbarber,
-    tech: [SiHtml5, SiCss, SiJavascript],
-    techNames: ["HTML", "CSS", "JavaScript"]
+    title: "Tornado Store",
+    date: "Dec 2025 – Jan 2026",
+    description: "Shopify E-commerce Website built from scratch. Created custom Shopify sections, templates, and dynamic components using Liquid, JavaScript, and Tailwind CSS. Implemented smooth scrolling using Lenis.js.",
+    image: projectShaalah,
+    tech: [SiShopify, SiHtml5, SiCss, SiJavascript, SiTailwindcss],
+    techNames: ["Shopify", "Liquid", "Tailwind CSS", "Lenis.js"]
   },
   {
     id: 2,
     title: "Weather App",
     date: "Apr–May 2025",
-    description: "Full-stack application featuring real-time updates via OpenWeatherMap API, 30-day historical data stored in MongoDB with location/date filters, and a responsive UI.",
+    description: "Built a weather app integrating OpenWeatherMap API for real-time weather updates. Used MongoDB to store and fetch historical weather data with reliable performance and input validation.",
     image: projectWeather,
     tech: [SiReact, SiNodedotjs, SiMongodb, SiTailwindcss],
     techNames: ["React", "Node.js", "Express", "MongoDB", "Tailwind"]
   },
   {
     id: 3,
-    title: "Shaalah.com",
-    date: "Jun 2025",
-    description: "Designed responsive Shopify E-Commerce store, managed product catalog, and integrated secure payment gateways.",
-    image: projectShaalah,
-    tech: [SiShopify],
-    techNames: ["Shopify E-Commerce"]
-  },
-  {
-    id: 4,
-    title: "Secretscrush.com",
-    date: "Jun–Jul 2025",
-    description: "Custom Shopify Online Store theme with advanced product filters, product variants, and extensive SEO optimization.",
-    image: projectSecretscrush,
-    tech: [SiShopify],
-    techNames: ["Shopify", "Liquid", "SEO"]
-  },
-  {
-    id: 5,
-    title: "Sangriti.com",
-    date: "Jun–Jul 2025",
-    description: "Fully functional Shopify store for apparel and lifestyle. Configured complex shipping rules, tax settings, and marketing tools.",
-    image: projectSangriti,
-    tech: [SiShopify],
-    techNames: ["Shopify Fashion & Lifestyle"]
-  },
-  {
-    id: 6,
-    title: "Taxiskerala.com",
-    date: "Jul–Aug 2025",
-    description: "Responsive WordPress taxi booking site with integrated booking plugins, contact forms, and local SEO optimization.",
-    image: projectTaxi,
-    tech: [SiWordpress],
-    techNames: ["WordPress", "Booking Plugins", "SEO"]
+    title: "Spick & Span",
+    date: "Jan–Feb 2026",
+    description: "Custom WordPress Theme developed from scratch using PHP, Tailwind CSS, and JavaScript. Built dynamic templates and CMS-driven sections with an NPM-based build workflow for deployment.",
+    image: projectSpick,
+    tech: [SiWordpress, SiHtml5, SiTailwindcss, SiJavascript],
+    techNames: ["WordPress", "PHP", "Tailwind CSS", "NPM"]
   }
 ];
 

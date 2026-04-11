@@ -6,7 +6,7 @@ import { animate, stagger } from "animejs";
 const skillCategories = [
   {
     name: "Languages",
-    skills: ["HTML", "CSS", "JavaScript"]
+    skills: ["HTML", "CSS", "JavaScript", "PHP"]
   },
   {
     name: "Database",
@@ -14,15 +14,15 @@ const skillCategories = [
   },
   {
     name: "Frameworks & Libraries",
-    skills: ["React", "Node.js", "Express.js", "Bootstrap"]
+    skills: ["React", "Node.js", "Express.js", "Three.js", "Bootstrap"]
   },
   {
     name: "CMS",
     skills: ["WordPress", "Shopify", "Liquid", "WooCommerce"]
   },
   {
-    name: "Cloud & Tools",
-    skills: ["Git", "VS Code", "Postman", "AWS", "Azure", "GCP"]
+    name: "Tools",
+    skills: ["Git", "VS Code", "Postman"]
   }
 ];
 

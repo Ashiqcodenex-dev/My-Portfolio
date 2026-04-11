@@ -7,10 +7,24 @@ gsap.registerPlugin(ScrollTrigger);
 
 const jobs = [
   {
+    id: "codenex",
+    company: "Codenex Solutions Pvt LLP",
+    role: "Software Engineer",
+    date: "Sep 2025 – Present",
+    location: "Calicut, Kerala",
+    duties: [
+      "Developed Shopify and WordPress websites from scratch, including custom theme development and advanced UI implementation.",
+      "Built and customized Shopify themes using Liquid, HTML, CSS, and JavaScript to create responsive e-commerce experiences.",
+      "Implemented WordPress theme and plugin customization using PHP, delivering scalable and maintainable solutions.",
+      "Developed full-stack web applications using the MERN stack (MongoDB, Express.js, React.js, Node.js) and integrated third-party APIs and payment gateways.",
+      "Managed source code using Git, collaborated with teams, and optimized website performance and Core Web Vitals."
+    ]
+  },
+  {
     id: "addax",
     company: "Addax Digital",
     role: "Web Developer",
-    date: "Jun 2025 – Present",
+    date: "Jun 2025 – Sep 2025",
     location: "Kochi, Kerala",
     duties: [
       "Designed and built custom websites using WordPress and Shopify",
@@ -34,6 +48,7 @@ const jobs = [
     ]
   }
 ];
+
 
 export default function Experience() {
   const containerRef = useRef<HTMLDivElement>(null);

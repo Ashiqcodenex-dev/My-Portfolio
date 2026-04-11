@@ -28,14 +28,19 @@ export default function Contact() {
             data-testid="link-contact-email"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="inline-flex items-center justify-center px-8 py-4 border border-primary text-primary hover:bg-primary/10 transition-colors rounded font-mono font-medium tracking-wider mb-16"
+            className="inline-flex items-center justify-center px-8 py-4 border border-primary text-primary hover:bg-primary/10 transition-colors rounded font-mono font-medium tracking-wider mb-8"
           >
             Say Hello
           </motion.a>
 
+          <p className="text-muted-foreground font-mono mb-8">
+            <a href="tel:+918089478789" className="hover:text-primary transition-colors">+91 8089478789</a><br/>
+            Malappuram, India
+          </p>
+
           <div className="flex justify-center items-center gap-8">
             <a 
-              href="#" 
+              href="https://github.com" 
               data-testid="link-social-github"
               className="text-muted-foreground hover:text-primary hover:-translate-y-1 transition-all duration-300 p-2"
               data-interactive="true"
@@ -43,20 +48,12 @@ export default function Contact() {
               <SiGithub className="text-2xl" />
             </a>
             <a 
-              href="#" 
+              href="https://linkedin.com" 
               data-testid="link-social-linkedin"
               className="text-muted-foreground hover:text-primary hover:-translate-y-1 transition-all duration-300 p-2"
               data-interactive="true"
             >
               <FaLinkedin className="text-2xl" />
-            </a>
-            <a 
-              href="#" 
-              data-testid="link-social-twitter"
-              className="text-muted-foreground hover:text-primary hover:-translate-y-1 transition-all duration-300 p-2"
-              data-interactive="true"
-            >
-              <SiX className="text-2xl" />
             </a>
           </div>
         </motion.div>

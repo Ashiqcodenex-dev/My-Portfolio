@@ -130,7 +130,7 @@ export default function Hero() {
 
           <h1
             ref={nameRef}
-            className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-foreground leading-[1.1] mb-4"
+            className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-foreground leading-[1.1] mb-4 break-words"
           >
             Mohammed Ashiq K.
           </h1>
@@ -152,7 +152,7 @@ export default function Hero() {
           >
             Passionate MERN Stack & Web Developer with hands-on experience
             building secure, scalable, and user-focused applications.
-            Specializing in creating exceptional digital experiences.
+            Skilled in JavaScript, React, Node.js, MongoDB, WordPress and Shopify.
           </motion.p>
 
           <motion.div
@@ -184,7 +184,7 @@ export default function Hero() {
       </div>
 
       <motion.div
-        className="absolute bottom-12 left-6 md:left-12 flex flex-col items-center gap-4"
+        className="hidden md:flex absolute bottom-12 left-6 md:left-12 flex-col items-center gap-4"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 1.5 }}
