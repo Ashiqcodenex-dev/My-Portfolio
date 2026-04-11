@@ -1,10 +1,6 @@
-import { useRef, useEffect } from "react";
+import { useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SiGithub, SiReact, SiTailwindcss, SiNodedotjs, SiMongodb, SiWordpress, SiShopify, SiHtml5, SiCss, SiJavascript } from "react-icons/si";
-
-gsap.registerPlugin(ScrollTrigger);
 
 import projectEbarber from "@/assets/project-ebarber.png";
 import projectWeather from "@/assets/project-weather.png";
@@ -61,8 +57,10 @@ function ProjectCard({ project, index }: { project: any, index: number }) {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
-  const mouseXSpring = useSpring(x);
-  const mouseYSpring = useSpring(y);
+  // Smoother spring configuration to eliminate sticky/laggy mouse tracking
+  const springConfig = { stiffness: 400, damping: 30, mass: 0.5 };
+  const mouseXSpring = useSpring(x, springConfig);
+  const mouseYSpring = useSpring(y, springConfig);
 
   const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["7deg", "-7deg"]);
   const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-7deg", "7deg"]);
@@ -92,6 +90,10 @@ function ProjectCard({ project, index }: { project: any, index: number }) {
   return (
     <motion.div 
       ref={cardRef}
+      initial={{ opacity: 0, y: 80 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
       className={`project-card flex flex-col lg:flex-row gap-8 lg:gap-12 items-center ${index % 2 !== 0 ? 'lg:flex-row-reverse' : ''}`}
       style={{ perspective: 1000 }}
       onMouseMove={handleMouseMove}
@@ -100,14 +102,14 @@ function ProjectCard({ project, index }: { project: any, index: number }) {
     >
       <motion.div 
         className="w-full lg:w-3/5 relative group"
-        style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+        style={{ rotateX, rotateY, transformStyle: "preserve-3d", willChange: "transform" }}
       >
-        <div className="absolute -inset-4 bg-primary/20 rounded-xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{ transform: "translateZ(-50px)" }} />
-        <div className="relative overflow-hidden rounded-xl border border-border/50 bg-card shadow-2xl">
+        <div className="absolute -inset-4 bg-primary/20 rounded-xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 will-change-transform" style={{ transform: "translateZ(-50px)" }} />
+        <div className="relative overflow-hidden rounded-xl border border-border/50 bg-card shadow-2xl will-change-transform">
           <img 
             src={project.image} 
             alt={project.title}
-            className="w-full aspect-[16/9] object-cover transform transition-transform duration-700 group-hover:scale-105"
+            className="w-full aspect-[16/9] object-cover transform transition-transform duration-700 group-hover:scale-105 will-change-transform"
           />
           {/* Glassmorphism overlay responding to mouse (parallax) */}
           <motion.div 
@@ -148,28 +150,6 @@ function ProjectCard({ project, index }: { project: any, index: number }) {
 
 export default function Projects() {
   const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    if (!sectionRef.current) return;
-    
-    // GSAP staggered reveal
-    const cards = gsap.utils.toArray('.project-card');
-    cards.forEach((card: any) => {
-      gsap.fromTo(card, 
-        { opacity: 0, y: 100 },
-        {
-          opacity: 1, 
-          y: 0,
-          duration: 1,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: card,
-            start: "top 80%",
-          }
-        }
-      );
-    });
-  }, []);
 
   return (
     <section id="projects" ref={sectionRef} className="py-32 relative bg-background z-10">

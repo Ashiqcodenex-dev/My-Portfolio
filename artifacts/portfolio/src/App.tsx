@@ -13,14 +13,6 @@ import { useLenis } from "@/hooks/useLenis";
 export default function App() {
   useLenis();
 
-  // Ensure body has no cursor on load
-  useEffect(() => {
-    document.body.style.cursor = 'none';
-    return () => {
-      document.body.style.cursor = 'auto';
-    };
-  }, []);
-
   return (
     <div className="min-h-[100dvh] bg-background text-foreground selection:bg-primary/30 selection:text-primary">
       <CustomCursor />

@@ -30,13 +30,31 @@ export default function Skills() {
   const marqueeRef = useRef<HTMLDivElement>(null);
   
   useEffect(() => {
+    let animation: gsap.core.Tween;
+    let marqueeNode: HTMLDivElement | null = null;
+    let handleMouseEnter: () => void;
+    let handleMouseLeave: () => void;
+
     if (marqueeRef.current) {
-      gsap.to(marqueeRef.current, {
+      marqueeNode = marqueeRef.current;
+      gsap.set(marqueeNode, { force3D: true });
+      animation = gsap.to(marqueeNode, {
         xPercent: -50,
         ease: "none",
-        duration: 20,
+        duration: 25,
         repeat: -1,
       });
+
+      handleMouseEnter = () => {
+        gsap.to(animation, { timeScale: 0.15, duration: 0.5 });
+      };
+      
+      handleMouseLeave = () => {
+        gsap.to(animation, { timeScale: 1, duration: 0.5 });
+      };
+
+      marqueeNode.addEventListener('mouseenter', handleMouseEnter);
+      marqueeNode.addEventListener('mouseleave', handleMouseLeave);
     }
 
     // AnimeJS for category stagger
@@ -58,7 +76,14 @@ export default function Skills() {
     const section = document.getElementById('skills');
     if (section) observer.observe(section);
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      if (marqueeNode && handleMouseEnter && handleMouseLeave) {
+        marqueeNode.removeEventListener('mouseenter', handleMouseEnter);
+        marqueeNode.removeEventListener('mouseleave', handleMouseLeave);
+      }
+      if (animation) animation.kill();
+    };
   }, []);
 
   return (
@@ -106,25 +131,25 @@ export default function Skills() {
       </div>
 
       {/* GSAP Marquee */}
-      <div className="w-full overflow-hidden py-10 border-y border-border/30 bg-card/30 mt-16 flex whitespace-nowrap">
-        <div ref={marqueeRef} className="flex gap-8 items-center text-4xl md:text-6xl font-bold font-mono uppercase text-muted/30 tracking-widest min-w-max">
-          <span>HTML</span><span className="text-primary/30">✦</span>
-          <span>CSS</span><span className="text-primary/30">✦</span>
-          <span>JavaScript</span><span className="text-primary/30">✦</span>
-          <span>React</span><span className="text-primary/30">✦</span>
-          <span>Node.js</span><span className="text-primary/30">✦</span>
-          <span>MongoDB</span><span className="text-primary/30">✦</span>
-          <span>Shopify</span><span className="text-primary/30">✦</span>
-          <span>WordPress</span><span className="text-primary/30">✦</span>
+      <div className="w-full overflow-hidden py-10 border-y border-border/30 bg-card/30 mt-16 flex whitespace-nowrap group">
+        <div ref={marqueeRef} className="flex gap-8 items-center text-4xl md:text-6xl font-bold font-mono uppercase text-foreground md:text-muted/30 group-hover:text-foreground transition-colors duration-500 tracking-widest min-w-max will-change-transform">
+          <span>HTML</span><span className="text-primary md:text-primary/30 group-hover:text-primary transition-colors duration-500">✦</span>
+          <span>CSS</span><span className="text-primary md:text-primary/30 group-hover:text-primary transition-colors duration-500">✦</span>
+          <span>JavaScript</span><span className="text-primary md:text-primary/30 group-hover:text-primary transition-colors duration-500">✦</span>
+          <span>React</span><span className="text-primary md:text-primary/30 group-hover:text-primary transition-colors duration-500">✦</span>
+          <span>Node.js</span><span className="text-primary md:text-primary/30 group-hover:text-primary transition-colors duration-500">✦</span>
+          <span>MongoDB</span><span className="text-primary md:text-primary/30 group-hover:text-primary transition-colors duration-500">✦</span>
+          <span>Shopify</span><span className="text-primary md:text-primary/30 group-hover:text-primary transition-colors duration-500">✦</span>
+          <span>WordPress</span><span className="text-primary md:text-primary/30 group-hover:text-primary transition-colors duration-500">✦</span>
           {/* Duplicate for infinite loop */}
-          <span>HTML</span><span className="text-primary/30">✦</span>
-          <span>CSS</span><span className="text-primary/30">✦</span>
-          <span>JavaScript</span><span className="text-primary/30">✦</span>
-          <span>React</span><span className="text-primary/30">✦</span>
-          <span>Node.js</span><span className="text-primary/30">✦</span>
-          <span>MongoDB</span><span className="text-primary/30">✦</span>
-          <span>Shopify</span><span className="text-primary/30">✦</span>
-          <span>WordPress</span><span className="text-primary/30">✦</span>
+          <span>HTML</span><span className="text-primary md:text-primary/30 group-hover:text-primary transition-colors duration-500">✦</span>
+          <span>CSS</span><span className="text-primary md:text-primary/30 group-hover:text-primary transition-colors duration-500">✦</span>
+          <span>JavaScript</span><span className="text-primary md:text-primary/30 group-hover:text-primary transition-colors duration-500">✦</span>
+          <span>React</span><span className="text-primary md:text-primary/30 group-hover:text-primary transition-colors duration-500">✦</span>
+          <span>Node.js</span><span className="text-primary md:text-primary/30 group-hover:text-primary transition-colors duration-500">✦</span>
+          <span>MongoDB</span><span className="text-primary md:text-primary/30 group-hover:text-primary transition-colors duration-500">✦</span>
+          <span>Shopify</span><span className="text-primary md:text-primary/30 group-hover:text-primary transition-colors duration-500">✦</span>
+          <span>WordPress</span><span className="text-primary md:text-primary/30 group-hover:text-primary transition-colors duration-500">✦</span>
         </div>
       </div>
     </section>

@@ -12,47 +12,52 @@ export default function CustomCursor() {
   const cursorXSpring = useSpring(cursorX, springConfig);
   const cursorYSpring = useSpring(cursorY, springConfig);
 
+  const [isDesktop, setIsDesktop] = useState(true);
+
   useEffect(() => {
+    if (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches) {
+      setIsDesktop(false);
+      return;
+    }
+
     const moveCursor = (e: MouseEvent) => {
       cursorX.set(e.clientX);
       cursorY.set(e.clientY);
     };
     
+    // Delegation prevents heavy N-looping DOM node binds 
+    const handleMouseOver = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      if (target?.closest && target.closest('a, button, input, textarea, select, [data-interactive="true"]')) {
+        setIsHovered(true);
+      } else {
+        setIsHovered(false);
+      }
+    };
+
     const handleMouseLeave = () => setIsHidden(true);
     const handleMouseEnter = () => setIsHidden(false);
 
-    const handleLinkHoverStart = () => setIsHovered(true);
-    const handleLinkHoverEnd = () => setIsHovered(false);
-
-    window.addEventListener('mousemove', moveCursor);
+    window.addEventListener('mousemove', moveCursor, { passive: true });
+    window.addEventListener('mouseover', handleMouseOver, { passive: true });
     document.addEventListener('mouseleave', handleMouseLeave);
     document.addEventListener('mouseenter', handleMouseEnter);
 
-    const interactiveElements = document.querySelectorAll('a, button, input, textarea, select, [data-interactive="true"]');
-    interactiveElements.forEach((el) => {
-      el.addEventListener('mouseenter', handleLinkHoverStart);
-      el.addEventListener('mouseleave', handleLinkHoverEnd);
-    });
-
     return () => {
       window.removeEventListener('mousemove', moveCursor);
+      window.removeEventListener('mouseover', handleMouseOver);
       document.removeEventListener('mouseleave', handleMouseLeave);
       document.removeEventListener('mouseenter', handleMouseEnter);
-      
-      interactiveElements.forEach((el) => {
-        el.removeEventListener('mouseenter', handleLinkHoverStart);
-        el.removeEventListener('mouseleave', handleLinkHoverEnd);
-      });
     };
   }, [cursorX, cursorY]);
 
-  if (typeof window === 'undefined') return null;
+  if (typeof window === 'undefined' || !isDesktop) return null;
 
   return (
     <>
       {/* Small dot */}
       <motion.div
-        className="fixed top-0 left-0 w-2 h-2 bg-primary rounded-full pointer-events-none z-[100] mix-blend-difference"
+        className="fixed top-0 left-0 w-2 h-2 bg-primary rounded-full pointer-events-none z-[100] mix-blend-difference will-change-transform"
         style={{
           x: cursorX,
           y: cursorY,
@@ -64,7 +69,7 @@ export default function CustomCursor() {
       
       {/* Outer ring */}
       <motion.div
-        className="fixed top-0 left-0 w-8 h-8 rounded-full pointer-events-none z-[99] border-2 border-primary/50 mix-blend-difference"
+        className="fixed top-0 left-0 w-8 h-8 rounded-full pointer-events-none z-[99] border-2 border-primary/50 mix-blend-difference will-change-transform"
         style={{
           x: cursorXSpring,
           y: cursorYSpring,
