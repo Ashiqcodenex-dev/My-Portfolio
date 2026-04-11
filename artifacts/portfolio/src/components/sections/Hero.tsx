@@ -132,7 +132,7 @@ export default function Hero() {
             ref={nameRef}
             className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-foreground leading-[1.1] mb-4 break-words"
           >
-            Mohammed Ashiq K.
+            Mohammed Ashiq Kakkat.
           </h1>
 
           <motion.h2
