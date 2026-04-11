@@ -130,13 +130,13 @@ export default function Hero() {
 
           <h1
             ref={nameRef}
-            className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-foreground leading-[1.1] mb-4 break-words"
+            className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-foreground leading-[1.1] mb-4 break-words"
           >
             Mohammed Ashiq Kakkat.
           </h1>
 
           <motion.h2
-            className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-muted-foreground leading-[1.1] mb-8"
+            className="text-3xl md:text-6xl lg:text-7xl font-bold tracking-tight text-muted-foreground leading-[1.1] mb-8"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
